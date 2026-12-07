@@ -7,13 +7,21 @@ let server;
 
 beforeAll(async () => {
   if (process.env.MONGODB_URI) {
-    await mongoose.connect(process.env.MONGODB_URI, { dbName: "smart_grocery_db_test" });
+    try {
+      await mongoose.connect(process.env.MONGODB_URI, { dbName: "smart_grocery_db_test" });
+    } catch (e) {
+      console.log("MongoDB not available for tests");
+    }
   }
-  server = app.listen(0);
+  try {
+    server = app.listen(0);
+  } catch (e) {
+    console.log("HTTP server could not start");
+  }
 });
 
 afterAll(async () => {
-  server.close();
+  if (server) server.close();
   if (mongoose.connection.readyState) await mongoose.connection.dropDatabase().catch(() => {});
   await mongoose.disconnect().catch(() => {});
 });
