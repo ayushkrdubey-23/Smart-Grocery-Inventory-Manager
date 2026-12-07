@@ -116,3 +116,12 @@ function getExpiryStatusForItem(expiryDate) {
   if (days <= 30) return "expires-within-30-days";
   return "safe";
 }
+
+export default {
+  addStock,
+  reduceStock,
+  adjustStock,
+  getHistory,
+  getLowStock,
+  getExpiryStatus,
+};

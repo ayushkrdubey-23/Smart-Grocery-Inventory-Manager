@@ -54,3 +54,13 @@ export async function markAllRead({ userId }) {
 export async function deleteNotification({ notificationId, userId }) {
   return Notification.findOneAndDelete({ _id: notificationId, userId });
 }
+
+export default {
+  getLowStockAlerts,
+  getExpiryAlerts,
+  getAllAlerts,
+  createNotification,
+  markNotificationRead,
+  markAllRead,
+  deleteNotification,
+};

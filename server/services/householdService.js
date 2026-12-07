@@ -69,3 +69,12 @@ export async function removeMember({ householdId, userId, actorId }) {
   await User.findByIdAndUpdate(userId, { householdId: null, role: "member" });
   return household;
 }
+
+export default {
+  createHousehold,
+  getHousehold,
+  getMembers,
+  createInvitation,
+  acceptInvitation,
+  removeMember,
+};

@@ -39,3 +39,13 @@ export async function createLowStockNotifications({ householdId, items }) {
   if (notifications.length) await Notification.insertMany(notifications);
   return notifications;
 }
+
+export default {
+  getNotifications,
+  getUnreadCount,
+  markRead,
+  markAllRead,
+  removeNotification,
+  createNotification,
+  createLowStockNotifications,
+};

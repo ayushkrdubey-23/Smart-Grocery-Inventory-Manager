@@ -73,3 +73,9 @@ export async function getCharts({ householdId }) {
 export async function getRecentActivity({ householdId, limit = 10 }) {
   return [];
 }
+
+export default {
+  getSummary,
+  getCharts,
+  getRecentActivity,
+};

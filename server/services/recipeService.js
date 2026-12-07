@@ -53,3 +53,12 @@ export async function generateShoppingListFromRecipe({ recipeId, householdId, cr
   const list = await ShoppingList.create({ householdId, createdBy, name, items: missing, estimatedTotal: 0 });
   return list;
 }
+
+export default {
+  createRecipe,
+  getRecipes,
+  getRecipeById,
+  updateRecipe,
+  deleteRecipe,
+  generateShoppingListFromRecipe,
+};

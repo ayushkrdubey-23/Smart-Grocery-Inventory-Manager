@@ -68,3 +68,14 @@ export async function generateFromLowStock({ householdId, createdBy }) {
   const name = "Smart Restock - " + new Date().toLocaleDateString();
   return createList({ householdId, createdBy, name, items: listItems });
 }
+
+export default {
+  createList,
+  getLists,
+  getListById,
+  updateList,
+  deleteList,
+  toggleItem,
+  removeItem,
+  generateFromLowStock,
+};

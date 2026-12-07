@@ -11,3 +11,8 @@ export async function addScannedProduct({ householdId, createdBy, product }) {
   const item = await GroceryItem.create({ ...product, householdId, createdBy });
   return item;
 }
+
+export default {
+  lookupBarcode,
+  addScannedProduct,
+};
