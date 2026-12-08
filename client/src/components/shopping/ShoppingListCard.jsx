@@ -5,7 +5,7 @@ import formatCurrency from "../../utils/formatCurrency";
 export default function ShoppingListCard({ list, onRefresh }) {
   const purchased = list.items.filter((i) => i.purchased).length;
   return (
-    <Link to={`/shopping-list/${list._id}`} className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition block">
+    <Link to={`/shopping-list/${list.id ?? list._id}`} className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition block">
       <div className="flex items-start justify-between mb-2">
         <div className="flex items-center gap-2">
           <ShoppingCart className="w-5 h-5 text-brand-600" />
