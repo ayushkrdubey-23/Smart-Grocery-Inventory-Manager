@@ -86,7 +86,7 @@ async function startServer() {
   } catch (error) {
     console.error("Database connection failed, server will start without DB:", error.message);
   }
-  if (!process.env.VITEST && !module.parent) {
+  if (!process.env.VITEST) {
     app.listen(env.PORT, () => {
       console.log(`Server running in ${env.NODE_ENV} mode on port ${env.PORT}`);
     });
