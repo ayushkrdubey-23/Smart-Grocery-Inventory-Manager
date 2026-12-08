@@ -5,8 +5,6 @@ import Button from "../components/common/Button";
 
 export default function Settings() {
   const [theme, setTheme] = useState(localStorage.getItem("theme") || "light");
-  const navigate = useNavigate();
-
   const sections = [
     { label: "Profile", icon: User, to: "/settings" },
     { label: "Password", icon: Lock },
