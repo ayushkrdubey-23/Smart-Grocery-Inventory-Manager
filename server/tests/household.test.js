@@ -3,7 +3,8 @@ import { app } from "../server.js";
 import request from "supertest";
 import mongoose from "mongoose";
 
-let server, token;
+let server;
+let authToken;
 
 beforeAll(async () => {
   if (process.env.MONGODB_URI) {
@@ -15,9 +16,16 @@ beforeAll(async () => {
   }
   try {
     server = app.listen(0);
-    await request(server).post("/api/auth/register").send({ name: "T", email: "h@test.com", password: "password123" });
-    const lg = await request(server).post("/api/auth/login").send({ email: "h@test.com", password: "password123" });
-    token = lg.body?.data?.token;
+    await request(server).post("/api/auth/register").send({
+      name: "Test User",
+      email: "household@test.com",
+      password: "password123",
+    });
+    const loginRes = await request(server).post("/api/auth/login").send({
+      email: "household@test.com",
+      password: "password123",
+    });
+    authToken = loginRes.body?.data?.token;
   } catch (e) {
     console.log("HTTP server could not start");
   }
@@ -31,12 +39,32 @@ afterAll(async () => {
 
 describe("Household API", () => {
   it("creates household", async () => {
-    const res = await request(server).post("/api/households").set("Authorization", `Bearer ${token || ""}`).send({ name: "Test Household" });
-    expect([201, 400, 500, 401]).toContain(res.status);
+    if (!authToken) {
+      console.log("Skipping: no auth token");
+      return;
+    }
+    const res = await request(server)
+      .post("/api/households")
+      .set("Authorization", `Bearer ${authToken}`)
+      .send({ name: "Test Household" });
+    expect([201, 400, 409]).toContain(res.status);
   });
 
   it("lists households", async () => {
-    const res = await request(server).get("/api/households").set("Authorization", `Bearer ${token || ""}`).query({ householdId: "000000000000000000000000" });
-    expect([200, 500, 401]).toContain(res.status);
+    if (!authToken) {
+      console.log("Skipping: no auth token");
+      return;
+    }
+    const res = await request(server)
+      .get("/api/households")
+      .set("Authorization", `Bearer ${authToken}`)
+      .query({ householdId: "000000000000000000000000" });
+    expect([200, 400]).toContain(res.status);
+  });
+
+  it("rejects missing token with 401", async () => {
+    const res = await request(server).post("/api/households").send({ name: "Test" });
+    expect(res.status).toBe(401);
+    expect(res.body.success).toBe(false);
   });
 });
