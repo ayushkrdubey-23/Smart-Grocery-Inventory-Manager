@@ -42,7 +42,7 @@ export default function InventoryTable({ items, householdId, onRefresh }) {
         </thead>
         <tbody>
           {items.map((item) => (
-            <tr key={item._id} className="border-b hover:bg-gray-50 group">
+            <tr key={item.id ?? item._id} className="border-b hover:bg-gray-50 group">
               <td className="px-4 py-3">
                 <div className="flex items-center gap-3">
                   <Package className="w-5 h-5 text-gray-400" />
@@ -64,16 +64,16 @@ export default function InventoryTable({ items, householdId, onRefresh }) {
               <td className="px-4 py-3">
                 <div className="flex gap-2">
                   <button
-                    onClick={() => navigate(`/inventory/${item._id}`)}
+                    onClick={() => navigate(`/inventory/${item.id ?? item._id}`)}
                     className="text-blue-600 hover:underline text-sm"
                   >
                     View
                   </button>
-                  <Link to={`/inventory/edit/${item._id}`} className="text-gray-600 hover:underline text-sm">
+                  <Link to={`/inventory/edit/${item.id ?? item._id}`} className="text-gray-600 hover:underline text-sm">
                     Edit
                   </Link>
                   <button
-                    onClick={() => handleDelete(item._id)}
+                    onClick={() => handleDelete(item.id ?? item._id)}
                     className="text-red-600 hover:underline text-sm"
                   >
                     Delete
