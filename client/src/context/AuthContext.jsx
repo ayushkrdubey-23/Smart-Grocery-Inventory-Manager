@@ -10,8 +10,20 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    authService.getMe().then(setUser).catch(() => setUser(null)).finally(() => setLoading(false));
-  }, []);
+    if (!token) {
+      setLoading(false);
+      return;
+    }
+    authService
+      .getMe()
+      .then((res) => setUser(res.data.data || res.data.user || res.data))
+      .catch(() => {
+        setUser(null);
+        localStorage.removeItem("token");
+        setToken(null);
+      })
+      .finally(() => setLoading(false));
+  }, [token]);
 
   const login = async (data) => {
     const res = await authService.login(data);
@@ -30,7 +42,7 @@ export function AuthProvider({ children }) {
   };
 
   const logout = async () => {
-    await authService.logout();
+    await authService.logout().catch(() => {});
     setToken(null);
     setUser(null);
     localStorage.removeItem("token");
