@@ -1,15 +1,25 @@
 import { useContext, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import AuthContext from "../../context/AuthContext";
 
 export default function ProtectedRoute({ children }) {
   const { user, loading } = useContext(AuthContext);
   const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
-    if (!loading && !user) navigate("/login");
+    if (!loading && !user) {
+      navigate("/login", { replace: true });
+    }
   }, [loading, user, navigate]);
 
-  if (loading || !user) return null;
+  if (loading) {
+    return null;
+  }
+
+  if (!user) {
+    return null;
+  }
+
   return children;
 }
