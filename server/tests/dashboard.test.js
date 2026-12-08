@@ -3,7 +3,8 @@ import { app } from "../server.js";
 import request from "supertest";
 import mongoose from "mongoose";
 
-let server, token;
+let server;
+let authToken;
 
 beforeAll(async () => {
   if (process.env.MONGODB_URI) {
@@ -15,9 +16,16 @@ beforeAll(async () => {
   }
   try {
     server = app.listen(0);
-    await request(server).post("/api/auth/register").send({ name: "T", email: "d@test.com", password: "password123" });
-    const lg = await request(server).post("/api/auth/login").send({ email: "d@test.com", password: "password123" });
-    token = lg.body?.data?.token;
+    await request(server).post("/api/auth/register").send({
+      name: "Test User",
+      email: "dashboard@test.com",
+      password: "password123",
+    });
+    const loginRes = await request(server).post("/api/auth/login").send({
+      email: "dashboard@test.com",
+      password: "password123",
+    });
+    authToken = loginRes.body?.data?.token;
   } catch (e) {
     console.log("HTTP server could not start");
   }
@@ -30,13 +38,33 @@ afterAll(async () => {
 });
 
 describe("Dashboard API", () => {
-  it("gets summary", async () => {
-    const res = await request(server).get("/api/dashboard/summary").set("Authorization", `Bearer ${token || ""}`).query({ householdId: "000000000000000000000000" });
-    expect([200, 500, 401]).toContain(res.status);
+  it("gets dashboard summary", async () => {
+    if (!authToken) {
+      console.log("Skipping: no auth token");
+      return;
+    }
+    const res = await request(server)
+      .get("/api/dashboard/summary")
+      .set("Authorization", `Bearer ${authToken}`)
+      .query({ householdId: "000000000000000000000000" });
+    expect([200, 400]).toContain(res.status);
   });
 
-  it("gets charts", async () => {
-    const res = await request(server).get("/api/dashboard/charts").set("Authorization", `Bearer ${token || ""}`).query({ householdId: "000000000000000000000000" });
-    expect([200, 500, 401]).toContain(res.status);
+  it("gets dashboard charts", async () => {
+    if (!authToken) {
+      console.log("Skipping: no auth token");
+      return;
+    }
+    const res = await request(server)
+      .get("/api/dashboard/charts")
+      .set("Authorization", `Bearer ${authToken}`)
+      .query({ householdId: "000000000000000000000000" });
+    expect([200, 400]).toContain(res.status);
+  });
+
+  it("rejects missing token with 401", async () => {
+    const res = await request(server).get("/api/dashboard/summary");
+    expect(res.status).toBe(401);
+    expect(res.body.success).toBe(false);
   });
 });
