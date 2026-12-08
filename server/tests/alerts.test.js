@@ -3,7 +3,8 @@ import { app } from "../server.js";
 import request from "supertest";
 import mongoose from "mongoose";
 
-let server, token;
+let server;
+let authToken;
 
 beforeAll(async () => {
   if (process.env.MONGODB_URI) {
@@ -15,9 +16,16 @@ beforeAll(async () => {
   }
   try {
     server = app.listen(0);
-    await request(server).post("/api/auth/register").send({ name: "T", email: "a@test.com", password: "password123" });
-    const lg = await request(server).post("/api/auth/login").send({ email: "a@test.com", password: "password123" });
-    token = lg.body?.data?.token;
+    await request(server).post("/api/auth/register").send({
+      name: "Test User",
+      email: "alerts@test.com",
+      password: "password123",
+    });
+    const loginRes = await request(server).post("/api/auth/login").send({
+      email: "alerts@test.com",
+      password: "password123",
+    });
+    authToken = loginRes.body?.data?.token;
   } catch (e) {
     console.log("HTTP server could not start");
   }
@@ -31,17 +39,44 @@ afterAll(async () => {
 
 describe("Alerts API", () => {
   it("gets low stock alerts", async () => {
-    const res = await request(server).get("/api/alerts/low-stock").set("Authorization", `Bearer ${token || ""}`).query({ householdId: "000000000000000000000000" });
-    expect([200, 500, 401]).toContain(res.status);
+    if (!authToken) {
+      console.log("Skipping: no auth token");
+      return;
+    }
+    const res = await request(server)
+      .get("/api/alerts/low-stock")
+      .set("Authorization", `Bearer ${authToken}`)
+      .query({ householdId: "000000000000000000000000" });
+    expect([200, 400]).toContain(res.status);
   });
 
   it("gets expiry alerts", async () => {
-    const res = await request(server).get("/api/alerts/expiry").set("Authorization", `Bearer ${token || ""}`).query({ householdId: "000000000000000000000000" });
-    expect([200, 500, 401]).toContain(res.status);
+    if (!authToken) {
+      console.log("Skipping: no auth token");
+      return;
+    }
+    const res = await request(server)
+      .get("/api/alerts/expiry")
+      .set("Authorization", `Bearer ${authToken}`)
+      .query({ householdId: "000000000000000000000000" });
+    expect([200, 400]).toContain(res.status);
   });
 
   it("gets all alerts", async () => {
-    const res = await request(server).get("/api/alerts/all").set("Authorization", `Bearer ${token || ""}`).query({ householdId: "000000000000000000000000" });
-    expect([200, 500, 401]).toContain(res.status);
+    if (!authToken) {
+      console.log("Skipping: no auth token");
+      return;
+    }
+    const res = await request(server)
+      .get("/api/alerts/all")
+      .set("Authorization", `Bearer ${authToken}`)
+      .query({ householdId: "000000000000000000000000" });
+    expect([200, 400]).toContain(res.status);
+  });
+
+  it("rejects missing token with 401", async () => {
+    const res = await request(server).get("/api/alerts/low-stock");
+    expect(res.status).toBe(401);
+    expect(res.body.success).toBe(false);
   });
 });
