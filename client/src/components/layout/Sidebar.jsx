@@ -2,7 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import {
   Layout, Package, ShoppingCart, Clock, Bell, Store, FileText, User, Cog,
-  AlertCircle, Landmark, BarChart, Barcode, LogOut,
+  AlertCircle, Landmark, BarChart, Barcode, LogOut, DollarSign,
 } from "lucide-react";
 import { useTheme } from "../../context/ThemeContext";
 
@@ -10,6 +10,7 @@ const NAV = [
   { path: "/dashboard", label: "Dashboard", icon: Layout },
   { path: "/inventory", label: "Inventory", icon: Package },
   { path: "/shopping-list", label: "Shopping List", icon: ShoppingCart },
+  { path: "/expenses", label: "Expenses", icon: DollarSign },
   { path: "/smart-restock", label: "Smart Restock", icon: Clock },
   { path: "/expiry", label: "Expiry Monitor", icon: AlertCircle },
   { path: "/alerts/low-stock", label: "Low Stock", icon: AlertCircle },
