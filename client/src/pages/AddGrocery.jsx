@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, Plus } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import GroceryForm from "../components/inventory/GroceryForm";
 import { toast } from "react-hot-toast";
 
@@ -9,26 +9,8 @@ export default function AddGrocery() {
   const [submitting, setSubmitting] = useState(false);
   const householdId = "current";
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const handleSave = () => {
     setSubmitting(true);
-    const formData = new FormData(e.target);
-    const data = Object.fromEntries(formData.entries());
-    data.householdId = householdId;
-    try {
-      const res = await fetch("/api/grocery", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
-        body: formData,
-      });
-      if (!res.ok) throw new Error("Failed");
-      toast.success("Product added");
-      navigate("/inventory");
-    } catch (e) {
-      toast.error("Add failed");
-    } finally {
-      setSubmitting(false);
-    }
   };
 
   return (
@@ -40,9 +22,14 @@ export default function AddGrocery() {
         <h1 className="text-2xl font-bold text-gray-900">Add Grocery</h1>
       </div>
       <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-        <form onSubmit={handleSubmit}>
-          <GroceryForm onSuccess={() => navigate("/inventory")} householdId={householdId} />
-        </form>
+        <GroceryForm
+          onSuccess={() => {
+            setSubmitting(false);
+            toast.success("Product added");
+            navigate("/inventory");
+          }}
+          householdId={householdId}
+        />
       </div>
     </div>
   );
