@@ -1,6 +1,6 @@
 import { ChevronUp, ChevronDown, Trash2, Edit3, Package } from "lucide-react";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import groceryService from "../../services/groceryService";
 import inventoryService from "../../services/inventoryService";
 import { toast } from "react-hot-toast";
