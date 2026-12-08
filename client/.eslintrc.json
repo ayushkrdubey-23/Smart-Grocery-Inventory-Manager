@@ -18,6 +18,14 @@
   "plugins": ["react", "react-hooks"],
   "rules": {
     "react/react-in-jsx-scope": "off",
-    "no-unused-vars": "warn"
-  }
+    "no-unused-vars": "warn",
+    "react/no-unescaped-entities": "off",
+    "react/prop-types": "off"
+  },
+  "ignorePatterns": [
+    "node_modules/",
+    "dist/",
+    "build/",
+    "coverage/"
+  ]
 }
