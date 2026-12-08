@@ -6,6 +6,7 @@ import { toast } from "react-hot-toast";
 import Input from "../common/Input";
 import Select from "../common/Select";
 import Button from "../common/Button";
+import groceryService from "../../services/groceryService";
 
 const schema = z.object({
   name: z.string().min(2, "Name required"),
@@ -42,18 +43,10 @@ export default function GroceryForm({ initialData, onSuccess, householdId }) {
 
   const onSubmit = async (data) => {
     try {
-      const body = new FormData();
-      Object.entries(data).forEach(([k, v]) => body.append(k, v));
-      if (image) body.append("image", image);
-      body.append("householdId", householdId);
-      body.append("createdBy", "current-user");
-      // We'll call via groceryService.create expecting multipart
-      const res = await fetch("/api/grocery", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
-        body,
-      });
-      if (!res.ok) throw new Error("Failed");
+      const body = { ...data, householdId, createdBy: "current-user" };
+      // Image File cannot be persisted to localStorage; omit in local-first mode.
+      if (body.image instanceof File) delete body.image;
+      const res = await groceryService.create(body);
       toast.success("Product saved");
       onSuccess?.();
     } catch (err) {
