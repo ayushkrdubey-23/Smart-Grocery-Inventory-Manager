@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FileText, Download, Clipboard } from "lucide-react";
+import { Download, Clipboard } from "lucide-react";
 
 export default function Reports() {
   const [active, setActive] = useState("inventory");
