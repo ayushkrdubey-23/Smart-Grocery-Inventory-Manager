@@ -4,7 +4,7 @@ import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import cookieParser from "cookie-parser";
 import { env } from "./config/env.js";
-import { connectDB, disconnectDB } from "./config/db.js";
+import { connectDB, disconnectDB, isConnected } from "./config/db.js";
 import { corsOptions } from "./config/cors.js";
 import authRoutes from "./routes/authRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
@@ -45,8 +45,14 @@ const apiLimiter = rateLimit({
 app.use("/api", apiLimiter);
 
 // Health check
-app.get("/api/health", (_req, res) => {
-  res.json({ success: true, message: "Server is running", timestamp: new Date().toISOString() });
+app.get("/api/health", async (_req, res) => {
+  const dbConnected = isConnected();
+  res.json({
+    success: true,
+    message: "Server is running",
+    timestamp: new Date().toISOString(),
+    database: dbConnected ? "connected" : "disconnected",
+  });
 });
 
 // API routes
@@ -77,14 +83,13 @@ app.use(errorMiddleware);
 async function startServer() {
   try {
     await connectDB();
-    if (!process.env.VITEST && !module.parent) {
-      app.listen(env.PORT, () => {
-        console.log(`Server running in ${env.NODE_ENV} mode on port ${env.PORT}`);
-      });
-    }
   } catch (error) {
-    console.error("Failed to start server:", error.message);
-    if (process.env.NODE_ENV !== "test") process.exit(1);
+    console.error("Database connection failed, server will start without DB:", error.message);
+  }
+  if (!process.env.VITEST && !module.parent) {
+    app.listen(env.PORT, () => {
+      console.log(`Server running in ${env.NODE_ENV} mode on port ${env.PORT}`);
+    });
   }
 }
 
