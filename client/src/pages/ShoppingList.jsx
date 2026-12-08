@@ -30,7 +30,7 @@ export default function ShoppingList() {
     if (!confirm("Delete list?")) return;
     try {
       await shoppingService.remove(id, householdId);
-      setLists(lists.filter((l) => l._id !== id));
+      setLists(lists.filter((l) => (l.id ?? l._id) !== id));
       toast.success("Deleted");
     } catch (e) {
       toast.error("Delete failed");
@@ -57,7 +57,7 @@ export default function ShoppingList() {
       ) : (
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {lists.map((l) => (
-            <ShoppingListCard key={l._id} list={l} householdId={householdId} onRemove={() => remove(l._id)} />
+            <ShoppingListCard key={l.id ?? l._id} list={l} householdId={householdId} onRemove={() => remove(l.id ?? l._id)} />
           ))}
         </div>
       )}
