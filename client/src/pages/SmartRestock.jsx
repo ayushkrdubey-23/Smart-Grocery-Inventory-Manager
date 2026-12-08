@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { AlertCircle, ShoppingCart } from "lucide-react";
+import { AlertCircle } from "lucide-react";
 import alertService from "../services/alertService";
 import shoppingService from "../services/shoppingService";
 import { toast } from "react-hot-toast";
