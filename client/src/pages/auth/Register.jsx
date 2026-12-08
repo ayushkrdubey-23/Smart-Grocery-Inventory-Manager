@@ -2,8 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { validateRegister } from "../../utils/validation";
-import { Eye, EyeOff, Mail, Lock, User } from "lucide-react";
-import Button from "../../components/common/Button";
+import { Eye, EyeOff } from "lucide-react";
 import Input from "../../components/common/Input";
 
 export default function Register() {
