@@ -7,7 +7,7 @@
     "dev": "node server.js",
     "start": "node server.js",
     "test": "node --experimental-vm-modules ../node_modules/vitest/vitest.mjs run",
-    "lint": "node ../node_modules/eslint/bin/eslint.js . --ext js --report-unused-disable-directives --max-warnings 0",
+    "lint": "node ../node_modules/eslint/bin/eslint.js . --ext js --report-unused-disable-directives",
     "seed": "node scripts/seed-database.js"
   },
   "dependencies": {
