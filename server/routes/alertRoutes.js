@@ -1,11 +1,11 @@
 import express from "express";
 import { getLowStock, getExpiry, getAll } from "../controllers/alertController.js";
-import { authenticateToken } from "../middleware/authMiddleware.js";
+import { requireUser } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
-router.get("/low-stock", authenticateToken, getLowStock);
-router.get("/expiry", authenticateToken, getExpiry);
-router.get("/all", authenticateToken, getAll);
+router.get("/low-stock", requireUser, getLowStock);
+router.get("/expiry", requireUser, getExpiry);
+router.get("/all", requireUser, getAll);
 
 export default router;
