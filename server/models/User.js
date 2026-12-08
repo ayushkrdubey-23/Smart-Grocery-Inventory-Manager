@@ -23,7 +23,6 @@ const userSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-userSchema.index({ email: 1 }, { unique: true });
 userSchema.index({ householdId: 1 });
 
 export default mongoose.model("User", userSchema);
