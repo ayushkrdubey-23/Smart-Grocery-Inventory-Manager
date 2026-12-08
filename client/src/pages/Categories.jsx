@@ -31,7 +31,7 @@ export default function Categories() {
     if (!confirm("Delete category?")) return;
     try {
       await categoryService.remove(id, householdId);
-      setCategories(categories.filter((c) => c._id !== id));
+      setCategories(categories.filter((c) => (c.id ?? c._id) !== id));
       toast.success("Deleted");
     } catch (e) {
       toast.error(e.response?.data?.message || "Delete failed");
@@ -55,10 +55,10 @@ export default function Categories() {
       </form>
       <div className="grid gap-4 md:grid-cols-3 lg:grid-cols-4">
         {categories.map((c) => (
-          <div key={c._id} className="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+          <div key={c.id ?? c._id} className="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
             <p className="font-medium text-gray-900">{c.name}</p>
             <p className="text-sm text-gray-500">{c.description}</p>
-            <button onClick={() => remove(c._id)} className="mt-3 text-xs text-red-600 hover:underline">Delete</button>
+            <button onClick={() => remove(c.id ?? c._id)} className="mt-3 text-xs text-red-600 hover:underline">Delete</button>
           </div>
         ))}
       </div>
