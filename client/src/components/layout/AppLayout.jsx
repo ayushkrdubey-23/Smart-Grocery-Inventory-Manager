@@ -4,7 +4,7 @@ import Sidebar from "./Sidebar";
 import Navbar from "./Navbar";
 import MobileNavigation from "./MobileNavigation";
 import Breadcrumbs from "./Breadcrumbs";
-import { Menu, X, ChevronRight } from "lucide-react";
+import { Menu } from "lucide-react";
 
 export default function AppLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
