@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
 import { AuthProvider } from "./context/AuthContext";
-import ThemeContext from "./context/ThemeContext";
+import { ThemeProvider } from "./context/ThemeContext";
 import HouseholdContext from "./context/HouseholdContext";
 import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
@@ -33,7 +33,7 @@ import ProtectedRoute from "./components/common/ProtectedRoute";
 function App() {
   return (
     <AuthProvider>
-      <ThemeContext.Provider>
+      <ThemeProvider>
         <HouseholdContext.Provider>
           <Toaster position="top-right" />
           <BrowserRouter>
@@ -74,7 +74,7 @@ function App() {
               </Routes>
             </BrowserRouter>
           </HouseholdContext.Provider>
-      </ThemeContext.Provider>
+      </ThemeProvider>
     </AuthProvider>
   );
 }
