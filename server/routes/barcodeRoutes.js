@@ -1,10 +1,10 @@
 import express from "express";
 import { lookupBarcode, addScannedProduct } from "../controllers/barcodeController.js";
-import { authenticateToken } from "../middleware/authMiddleware.js";
+import { requireUser } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
-router.post("/lookup", authenticateToken, lookupBarcode);
-router.post("/add", authenticateToken, addScannedProduct);
+router.post("/lookup", requireUser, lookupBarcode);
+router.post("/add", requireUser, addScannedProduct);
 
 export default router;
