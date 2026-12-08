@@ -54,4 +54,23 @@ export default defineConfig({
       "/api": "http://localhost:5000",
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: (id) => {
+          if (id.includes("node_modules")) {
+            if (id.includes("react") || id.includes("react-dom")) return "vendor-react";
+            if (id.includes("recharts")) return "vendor-charts";
+            if (id.includes("lucide-react")) return "vendor-icons";
+            if (id.includes("axios")) return "vendor-http";
+            if (id.includes("zod") || id.includes("react-hook-form") || id.includes("@hookform")) return "vendor-forms";
+            if (id.includes("react-hot-toast")) return "vendor-toast";
+            if (id.includes("clsx") || id.includes("tailwind-merge")) return "vendor-utils";
+            return "vendor";
+          }
+          return null;
+        },
+      },
+    },
+  },
 });
