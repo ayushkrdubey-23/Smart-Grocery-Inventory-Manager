@@ -2,12 +2,23 @@ import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { Search, Menu, ShoppingCart, Bell, UserCircle } from "lucide-react";
 import { useTheme } from "../../context/ThemeContext";
+import { useState, useEffect } from "react";
+import { isBackendAvailable, checkBackendAvailability } from "../../services/api";
 
 export default function Navbar({ sidebarOpen, setSidebarOpen }) {
   const { user } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const location = useLocation();
   const isAuth = location.pathname.startsWith("/login") || location.pathname.startsWith("/register");
+  const [status, setStatus] = useState("checking");
+
+  useEffect(() => {
+    const load = async () => {
+      const available = await checkBackendAvailability();
+      setStatus(available ? "backend" : "local");
+    };
+    load();
+  }, []);
 
   return (
     <header className="sticky top-0 z-20 bg-white border-b border-gray-200">
@@ -54,6 +65,9 @@ export default function Navbar({ sidebarOpen, setSidebarOpen }) {
           <Link to="/shopping-list" className="relative p-2 text-gray-600 hover:text-brand-600">
             <ShoppingCart className="w-5 h-5" />
           </Link>
+          <span className={`px-2.5 py-1 rounded text-xs font-medium border ${status === "backend" ? "border-green-200 bg-green-50 text-green-700" : "border-gray-200 bg-gray-50 text-gray-600"}`} title="Storage status">
+            {status === "checking" ? "…" : status === "backend" ? "Connected" : "Local"}
+          </span>
           {user ? (
             <div className="relative">
               <button className="flex items-center gap-2 p-2 rounded-full hover:bg-gray-100">
