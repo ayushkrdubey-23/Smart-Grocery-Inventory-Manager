@@ -1,12 +1,13 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
-import AuthContext from "./context/AuthContext";
+import { AuthProvider } from "./context/AuthContext";
 import ThemeContext from "./context/ThemeContext";
 import HouseholdContext from "./context/HouseholdContext";
 import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
 import ForgotPassword from "./pages/auth/ForgotPassword";
 import Dashboard from "./pages/Dashboard";
+import Expenses from "./pages/Expenses";
 import Inventory from "./pages/Inventory";
 import AddGrocery from "./pages/AddGrocery";
 import EditGrocery from "./pages/EditGrocery";
@@ -31,7 +32,7 @@ import ProtectedRoute from "./components/common/ProtectedRoute";
 
 function App() {
   return (
-    <AuthContext.Provider>
+    <AuthProvider>
       <ThemeContext.Provider>
         <HouseholdContext.Provider>
           <Toaster position="top-right" />
@@ -49,6 +50,7 @@ function App() {
                 >
                   <Route path="/" element={<Dashboard />} />
                   <Route path="dashboard" element={<Dashboard />} />
+                  <Route path="expenses" element={<Expenses />} />
                   <Route path="inventory" element={<Inventory />} />
                   <Route path="inventory/add" element={<AddGrocery />} />
                   <Route path="inventory/edit/:id" element={<EditGrocery />} />
@@ -73,7 +75,7 @@ function App() {
             </BrowserRouter>
           </HouseholdContext.Provider>
       </ThemeContext.Provider>
-    </AuthContext.Provider>
+    </AuthProvider>
   );
 }
 
